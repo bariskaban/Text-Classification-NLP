@@ -21,7 +21,7 @@
 
 ## Project Overview
 
-This project implements and evaluates three text mining tasks: sentiment analysis, named entity recognition (NER), and topic classification. Sentiment analysis is designated as the deep task and is approached with multiple systems of increasing complexity, from a rule-based lexicon method to a fine-tuned transformer model.
+This project implements and evaluates three text mining tasks: sentiment analysis, named entity recognition (NER), and topic classification. Sentiment analysis is designated as the deep task and is approached with multiple systems of increasing complexity, from a rule-based lexicon method to a pre-trained transformer model.
 
 All tasks are evaluated against a shared held-out test set of 10 sentences with gold-standard annotations for sentiment, topic, and named entities.
 
@@ -92,7 +92,8 @@ The NER task identifies and classifies named entities in text using the standard
 | Metric | Value |
 |---|---|
 | Token accuracy | 0.94 |
-| Entity macro-F1 | 0.54 |
+| Entity macro-F1 (excluding `O`) | 0.48 |
+| Macro-F1 (including `O`) | 0.54 |
 
 Notable per-class F1 scores: I-PER (0.74), I-LOC (0.80), B-MISC (0.67), B-LOC (0.50), B-ORG (0.00). The classifier struggles most with organizational entities, frequently confusing them with person or location tags. Representative errors include "Warner Brothers" predicted as I-PER and "New York University" predicted as a location sequence.
 
@@ -195,7 +196,7 @@ NLTK data packages are downloaded automatically within the notebooks on first ru
 | Sentiment | VADER | Macro-F1 | 0.56 |
 | Sentiment | Naive Bayes (best config) | Macro-F1 | 0.58 |
 | NER | Linear SVM | Token Accuracy | 0.94 |
-| NER | Linear SVM | Entity Macro-F1 | 0.54 |
+| NER | Linear SVM | Entity Macro-F1 (excluding `O`) | 0.48 |
 | Topic | TF-IDF + Naive Bayes | Accuracy | 0.80 |
 | Topic | TF-IDF + Naive Bayes | Macro-F1 | 0.81 |
 
